@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results | AI Code Reviewer Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;700&family=Fira+Code&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/tokyo-night-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="bg-glow"></div>
+    <div class="container" style="max-width: 1400px;">
+        <!-- Top Navbar -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding: 15px; background: var(--bg-surface); border-radius: 15px; border: 1px solid var(--border-color);">
+            <div style="font-weight: 700; color: var(--accent-primary);">👤 {{ session.get('username') }}</div>
+            <div>
+                <a href="/workspace" class="btn btn-secondary" style="font-size: 0.8rem; margin-right: 10px;">⌨️ Back to Editor</a>
+                <a href="/logout" class="btn btn-secondary" style="font-size: 0.8rem; border-color: var(--error); color: var(--error);">🚪 Logout</a>
+            </div>
+        </div>
+        <header><h1>Review Analysis</h1></header>
+
+        {% if data %}
+        <div class="msg-bubble">
+            <h2 style="color: var(--accent-primary); margin-bottom: 10px;">Executive Summary</h2>
+            <p>{{ data.analysis.summary }}</p>
+        </div>
+
+        <div class="grid-2">
+            <div class="block" style="text-align: center;">
+                <h3>Scientific Metrics</h3>
+                {% if data.chart_img %}
+                <img src="data:image/png;base64,{{ data.chart_img }}" style="max-width: 100%; border-radius: 10px;">
+                {% endif %}
+            </div>
+            <div class="block score-card">
+                <h3>Overall Score</h3>
+                <div class="score-num">{{ data.overall_score }}</div>
+                <div style="opacity: 0.5;">out of 10</div>
+                <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border-color);">
+                    <div style="color: var(--accent-secondary); font-weight: 700;">ML Reliability Index</div>
+                    <div style="font-size: 1.5rem; font-weight: 800; color: var(--success);">{{ data.ml_reliability }}%</div>
+                </div>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 20px;">
+            <div class="block" style="text-align: center;">
+                <div style="color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">⏱️ Time Complexity</div>
+                <div style="font-size: 2rem; font-weight: 800; color: var(--accent-primary); margin-top: 10px; font-family: 'Fira Code', monospace;">{{ data.get('time_complexity', 'N/A') }}</div>
+            </div>
+            <div class="block" style="text-align: center;">
+                <div style="color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">💾 Space Complexity</div>
+                <div style="font-size: 2rem; font-weight: 800; color: var(--accent-secondary); margin-top: 10px; font-family: 'Fira Code', monospace;">{{ data.get('space_complexity', 'N/A') }}</div>
+            </div>
+            <div class="block" style="text-align: center;">
+                <div style="color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">📉 Code Reduction</div>
+                <div style="font-size: 2rem; font-weight: 800; color: var(--success); margin-top: 10px;">{{ data.get('loc_original', 0) }} → {{ data.get('loc_refactored', 0) }}</div>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="block">
+                <h3 style="color: var(--error);">❌ Critical Issues</h3>
+                {% for i in data.issues %}<div style="border-left: 3px solid var(--error); padding-left: 10px; margin-bottom: 10px;">{{ i }}</div>{% endfor %}
+            </div>
+            <div class="block">
+                <h3 style="color: var(--success);">⚡ Optimizations</h3>
+                {% for i in data.improvements %}<div style="border-left: 3px solid var(--success); padding-left: 10px; margin-bottom: 10px;">{{ i }}</div>{% endfor %}
+            </div>
+        </div>
+
+        <div class="block">
+            <h3>Architectural Comparison</h3>
+            <div class="grid-2">
+                <div>
+                    <p style="color: var(--error); font-size: 0.7rem; font-weight: 800; margin-bottom: 5px;">ORIGINAL CODE</p>
+                    <div class="code-view" id="origView"><pre><code class="language-{{ language|lower }}">{{ original_code }}</code></pre></div>
+                </div>
+                <div>
+                    <p style="color: var(--success); font-size: 0.7rem; font-weight: 800; margin-bottom: 5px;">REFACTORED CODE</p>
+                    <div class="code-view" id="refView"><pre><code id="optCode" class="language-{{ language|lower }}">{{ data.clean_code }}</code></pre></div>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 15px;">
+                <button onclick="copyC()" class="btn btn-secondary">📋 Copy</button>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => { 
+            hljs.highlightAll(); 
+            
+            // Sync Scrolling
+            const left = document.getElementById('origView');
+            const right = document.getElementById('refView');
+            
+            let isSyncingLeft = false;
+            let isSyncingRight = false;
+
+            left.onscroll = () => {
+                if (!isSyncingLeft) {
+                    isSyncingRight = true;
+                    right.scrollTop = left.scrollTop;
+                    right.scrollLeft = left.scrollLeft;
+                }
+                isSyncingLeft = false;
+            };
+
+            right.onscroll = () => {
+                if (!isSyncingRight) {
+                    isSyncingLeft = true;
+                    left.scrollTop = right.scrollTop;
+                    left.scrollLeft = right.scrollLeft;
+                }
+                isSyncingRight = false;
+            };
+        });
+
+        function copyC() {
+            const c = document.getElementById('optCode').innerText;
+            navigator.clipboard.writeText(c).then(() => alert("Copied!"));
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review History | AI Code Reviewer Pro</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;700&family=Fira+Code&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .nav-back {
+            margin-bottom: 30px;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-surface);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .history-table th,
+        .history-table td {
+            padding: 15px 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .history-table th {
+            background: rgba(255, 255, 255, 0.466);
+            font-weight: 700;
+            color: var(--accent-primary);
+        }
+
+        .history-table tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .lang-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--accent-primary);
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .score-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border-radius: 8px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-glow"></div>
+
+    <div class="container">
+        <!-- Top Navbar -->
+        <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding: 15px; background: var(--bg-surface); border-radius: 15px; border: 1px solid var(--border-color);">
+            <div style="font-weight: 700; color: var(--accent-primary);">👤 {{ session.get('username') }}</div>
+            <div>
+                <a href="/workspace" class="btn btn-secondary" style="font-size: 0.8rem; margin-right: 10px;">⌨️ Back to
+                    Editor</a>
+                <a href="/logout" class="btn btn-secondary"
+                    style="font-size: 0.8rem; border-color: var(--error); color: var(--error);">🚪 Logout</a>
+            </div>
+        </div>
+
+        <header>
+            <h1>Review History</h1>
+            <p>Insights from your past analysis sessions</p>
+        </header>
+
+        <div class="history-card">
+            {% if reviews %}
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 20px;">
+                <form action="{{ url_for('main.clear_history') }}" method="POST"
+                    onsubmit="return confirm('Are you sure you want to clear your entire history?');">
+                    <button type="submit" class="btn btn-secondary"
+                        style="border-color: var(--error); color: var(--error); padding: 10px 20px; font-size: 0.9rem;">🗑️
+                        Clear History</button>
+                </form>
+            </div>
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Language</th>
+                        <th>Overall Score</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in reviews %}
+                    <tr>
+                        <td style="color: var(--text-muted); font-family: 'Fira Code', monospace;">#{{ r[0] }}</td>
+                        <td><span class="lang-tag">{{ r[1] }}</span></td>
+                        <td><span class="score-badge">{{ r[2] }}/10</span></td>
+                        <td style="color: var(--text-muted); font-size: 0.9rem;">{{ r[3] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div style="text-align: center; padding: 40px; color: var(--text-muted);">
+                No reviews yet. Start your first analysis to see it here!
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+
+</html>

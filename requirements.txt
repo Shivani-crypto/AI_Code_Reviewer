@@ -1,0 +1,11 @@
+#python 3.10.9
+
+flask==1.1.1
+python-dotenv
+groq
+matplotlib==3.7.0
+werkzeug==0.16
+markupsafe==2.0.1
+jinja2==2.10.3
+numpy==1.24.3
+scikit-learn==1.0.2

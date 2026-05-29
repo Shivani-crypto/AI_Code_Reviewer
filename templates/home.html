@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Reviewer Pro | Home</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;700&family=Fira+Code&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .hero {
+            text-align: center;
+            margin-top: 15vh;
+        }
+
+        .hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .action-buttons a {
+            text-decoration: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-glow"></div>
+    <div class="container">
+        <header style="display: flex; justify-content: space-between; align-items: center; padding: 20px 0;">
+            <div style="font-family: 'Outfit', sans-serif; font-size: 1.5rem; font-weight: bold;">🤖 AI Reviewer</div>
+            <div>
+
+                <a href="/signup" class="btn btn-primary">Sign Up Free</a>
+            </div>
+        </header>
+
+        <div class="hero">
+            <h1>Ship Better Code. Faster.</h1>
+            <p>Elevate your engineering standards with elite static analysis, automated Big O metrics, and intelligent
+                architectural refactoring powered by cutting-edge AI.</p>
+            <div class="action-buttons">
+                <a href="/signup" class="btn btn-primary">Get Started Now</a>
+                <a href="/signin" class="btn btn-secondary">Sign In to Workspace</a>
+            </div>
+        </div>
+
+        <div class="features-grid"
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 80px; text-align: left;">
+            <div
+                style="background: var(--card-bg); padding: 30px; border-radius: 20px; border: 1px solid var(--border-color); backdrop-filter: blur(10px);">
+                <div style="font-size: 2rem; margin-bottom: 15px;">⚡</div>
+                <h3 style="color: var(--accent-primary); margin-bottom: 10px;">Instant Static Analysis</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Detect vulnerabilities, memory leaks, and logic
+                    errors in milliseconds before they reach production.</p>
+            </div>
+            <div
+                style="background: var(--card-bg); padding: 30px; border-radius: 20px; border: 1px solid var(--border-color); backdrop-filter: blur(10px);">
+                <div style="font-size: 2rem; margin-bottom: 15px;">🧠</div>
+                <h3 style="color: var(--accent-primary); margin-bottom: 10px;">Deep Refactoring</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Automatically restructure spaghetti code into
+                    clean, modular, and type-safe architectures.</p>
+            </div>
+            <div
+                style="background: var(--card-bg); padding: 30px; border-radius: 20px; border: 1px solid var(--border-color); backdrop-filter: blur(10px);">
+                <div style="font-size: 2rem; margin-bottom: 15px;">📈</div>
+                <h3 style="color: var(--accent-primary); margin-bottom: 10px;">Big O Profiling</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Get real-time mathematical breakdowns of Time
+                    and Space complexity for every block of code.</p>
+            </div>
+            <div
+                style="background: var(--card-bg); padding: 30px; border-radius: 20px; border: 1px solid var(--border-color); backdrop-filter: blur(10px);">
+                <div style="font-size: 2rem; margin-bottom: 15px;">🔒</div>
+                <h3 style="color: var(--accent-primary); margin-bottom: 10px;">Security Scanning</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Identify hardcoded secrets, injection flaws,
+                    and unsafe libraries to maintain compliance.</p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
